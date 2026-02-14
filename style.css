@@ -1,0 +1,128 @@
+:root {
+    --bg: #ffffff;
+    --text: #2d2d2d;
+    --accent: #6b6b6b;
+    --border: #eeeeee;
+}
+
+body {
+    margin: 0;
+    background-color: #fcfcfc;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.card {
+    width: 90%;
+    max-width: 480px;
+    background: var(--bg);
+    padding: 60px 40px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.02);
+    text-align: left;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.sub-header {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #b5b5b5;
+    margin: 8px 0 40px 0;
+}
+
+
+input[type="radio"] {
+    display: none;
+}
+
+
+.display-container {
+    min-height: 180px;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.msg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.5s ease;
+    line-height: 1.8;
+    color: var(--accent);
+    font-size: 0.95rem;
+}
+
+
+#btn1:checked ~ .display-container #m1,
+#btn2:checked ~ .display-container #m2,
+#btn3:checked ~ .display-container #m3,
+#btn4:checked ~ .display-container #m4,
+#btn5:checked ~ .display-container #m5,
+#btn6:checked ~ .display-container #m6 {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+
+.default-text {
+    color: #ccc;
+    font-style: italic;
+}
+
+input:checked ~ .display-container .default-text {
+    display: none;
+}
+
+
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 30px;
+}
+
+label {
+    display: block;
+    text-align: center;
+    border: 1px solid var(--border);
+    padding: 15px 5px;
+    cursor: pointer;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #999;
+    transition: all 0.3s ease;
+}
+
+label:hover {
+    border-color: #333;
+    color: #333;
+}
+
+
+#btn1:checked ~ .button-grid label[for="btn1"],
+#btn2:checked ~ .button-grid label[for="btn2"],
+#btn3:checked ~ .button-grid label[for="btn3"],
+#btn4:checked ~ .button-grid label[for="btn4"],
+#btn5:checked ~ .button-grid label[for="btn5"],
+#btn6:checked ~ .button-grid label[for="btn6"] {
+    background: #333;
+    color: white;
+    border-color: #333;
+  }
